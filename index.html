@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SolarPlan product planning and pricing dashboard for Smart Modular Solar Wall.">
+  <title>SolarPlan | Product Planning Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="SolarPlan home">
+        <span class="brand-mark">S</span><span>Solar<span class="brand-light">Plan</span><small>PRODUCT PLANNING STUDIO</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav" id="nav">
+        <a class="nav-link active" href="#dashboard" data-page="dashboard"><span>▦</span> Dashboard</a>
+        <a class="nav-link" href="#ideas" data-page="ideas"><span>✳</span> Idea board</a>
+        <a class="nav-link" href="#scorecard" data-page="scorecard"><span>◫</span> Scorecard</a>
+        <a class="nav-link" href="#stages" data-page="stages"><span>◷</span> Stage tracker</a>
+        <a class="nav-link" href="#pricing" data-page="pricing"><span>＄</span> Pricing calculator</a>
+        <a class="nav-link" href="#factors" data-page="factors"><span>☷</span> Pricing factors</a>
+        <a class="nav-link" href="#breakeven" data-page="breakeven"><span>⌁</span> Break-even</a>
+        <a class="nav-link" href="#distribution" data-page="distribution"><span>⇄</span> Distribution</a>
+        <a class="nav-link" href="#summary" data-page="summary"><span>▤</span> Summary</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="project-chip"><span class="pulse"></span><div><b>Demo project</b><small>Smart Modular Solar Wall</small></div></div>
+        <button class="sidebar-export" id="exportBtn">↓ Export project JSON</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <div><div class="eyebrow">INNOVATION & ENTREPRENEURSHIP / ASSIGNMENT 02</div><div class="top-title" id="topTitle">Dashboard</div></div>
+        <div class="top-actions"><span class="save-state" id="saveState">● All changes saved</span><button class="avatar" title="SolarPlan workspace">SP</button></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row"><div><div class="eyebrow">TUESDAY, DECEMBER 22, 2026</div><h1>Good work starts with a <em>clear plan.</em></h1><p class="muted">Your product journey, from the first idea to the market.</p></div><button class="btn btn-dark" data-go="summary">View project summary <span>↗</span></button></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>Total ideas</span><span class="metric-icon">✳</span></div><strong id="metricIdeas">05</strong><small>Ideas in your board</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Best score</span><span class="metric-icon yellow">★</span></div><strong id="metricScore">7.60<span class="unit">/10</span></strong><small id="metricWinner">Smart Monitoring Solar Wall</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Break-even target</span><span class="metric-icon">⌁</span></div><strong id="metricBE">137<span class="unit"> units</span></strong><small>Based on current pricing</small></article>
+          <article class="metric-card"><div class="metric-top"><span>Stage progress</span><span class="metric-icon">◷</span></div><strong id="metricProgress">29<span class="unit">%</span></strong><div class="mini-progress"><span id="metricProgressBar"></span></div></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel journey-panel"><div class="panel-heading"><div><div class="eyebrow">PRODUCT DEVELOPMENT</div><h2>Your journey</h2></div><button class="text-btn" data-go="stages">View stages ↗</button></div><div class="journey-list" id="dashboardStages"></div></article>
+          <article class="panel idea-highlight"><div class="panel-heading"><div><div class="eyebrow">TOP RATED CONCEPT</div><h2>Leading idea</h2></div><span class="star-badge">★ TOP SCORE</span></div><div class="sun-art"><div class="sun"></div><div class="solar-mini"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><h3 id="dashboardWinner">Smart Monitoring Solar Wall</h3><p class="muted">A modular facade solar system with performance monitoring for individual panels.</p><div class="winner-foot"><strong id="dashboardWinnerScore">7.60 <small>/ 10</small></strong><button class="btn btn-outline" data-go="scorecard">Open scorecard</button></div></article>
+        </div>
+        <div class="content-grid lower-grid">
+          <article class="panel"><div class="panel-heading"><div><div class="eyebrow">PRICING SNAPSHOT</div><h2>Unit economics</h2></div><button class="text-btn" data-go="pricing">Edit pricing ↗</button></div><div class="snapshot-grid"><div><small>Selling price</small><b id="dashPrice">Rs 52,000</b></div><div><small>Variable cost</small><b id="dashCost">Rs 41,000</b></div><div><small>Profit per unit</small><b class="green" id="dashProfit">Rs 11,000</b></div></div></article>
+          <article class="panel"><div class="panel-heading"><div><div class="eyebrow">GO-TO-MARKET</div><h2>Distribution approach</h2></div><button class="text-btn" data-go="distribution">Change ↗</button></div><div class="distribution-summary"><span class="distribution-icon">⇄</span><div><b id="dashDistribution">Dual distribution</b><p class="muted">Direct sales plus installation partners and dealers.</p></div></div></article>
+        </div>
+      </section>
+
+      <section class="page" id="page-ideas">
+        <div class="page-intro"><div><div class="eyebrow">EXPLORE POSSIBILITIES</div><h1>Idea board</h1><p class="muted">Capture product variations and keep track of promising directions.</p></div><button class="btn btn-dark" id="addIdeaBtn">＋ Add new idea</button></div>
+        <div class="idea-toolbar"><span id="ideaCountLabel">5 ideas</span><span class="muted">Select a status to organize your concepts.</span></div>
+        <div class="idea-grid" id="ideaGrid"></div>
+      </section>
+
+      <section class="page" id="page-scorecard">
+        <div class="page-intro"><div><div class="eyebrow">EVALUATE & PRIORITIZE</div><h1>Weighted scorecard</h1><p class="muted">Rate each idea from 1–10. Weighted totals and rankings update automatically.</p></div><span class="total-weight">TOTAL WEIGHT <b>100%</b></span></div>
+        <div class="panel"><div class="table-wrap"><table class="score-table"><thead><tr><th>Product idea</th><th>Market demand <b>25%</b></th><th>Innovation <b>20%</b></th><th>Financial feasibility <b>20%</b></th><th>Technical feasibility <b>20%</b></th><th>Competitive advantage <b>15%</b></th><th>Weighted score</th></tr></thead><tbody id="scoreBody"></tbody></table></div><div class="table-note">Weighted score = sum of (criterion score × criterion weight). Scores are editable sample evaluations.</div></div>
+        <div class="panel insight-panel"><span class="insight-icon">✦</span><div><b>What the score tells us</b><p id="scoreInsight">Smart Monitoring Solar Wall currently leads the evaluation. Review the assumptions and adjust scores as you learn more.</p></div></div>
+      </section>
+
+      <section class="page" id="page-stages">
+        <div class="page-intro"><div><div class="eyebrow">FROM CONCEPT TO CUSTOMER</div><h1>Product stage tracker</h1><p class="muted">Move the product through the seven stages of development.</p></div><div class="progress-pill"><b id="stagePercent">29%</b><span>overall complete</span></div></div>
+        <div class="panel stage-panel"><div class="stage-progress-head"><div><b>Development progress</b><small id="stageCount">2 of 7 stages completed</small></div><div class="progress-track"><span id="stageProgressBar"></span></div></div><div class="stage-list" id="stageList"></div></div>
+      </section>
+
+      <section class="page" id="page-pricing">
+        <div class="page-intro"><div><div class="eyebrow">BUILD YOUR UNIT ECONOMICS</div><h1>Pricing calculator</h1><p class="muted">Edit estimated costs and compare your proposed price with a competitor.</p></div><span class="assumption-tag">ILLUSTRATIVE ESTIMATES</span></div>
+        <div class="pricing-layout"><article class="panel"><div class="panel-heading"><div><div class="eyebrow">COST STRUCTURE</div><h2>Estimated unit cost</h2></div><span class="currency-tag">PKR · Rs</span></div><div id="costInputs" class="cost-inputs"></div><div class="total-row"><span>Total variable cost</span><b id="totalCost">Rs 41,000</b></div></article>
+          <article class="panel price-panel"><div class="eyebrow">PRICING DECISION</div><h2>Set your selling price</h2><label class="field-label" for="sellingPrice">Your selling price (PKR)</label><div class="money-input"><span>Rs</span><input type="number" min="0" id="sellingPrice" value="52000"></div><label class="field-label" for="competitorPrice">Competitor package price (PKR)</label><div class="money-input"><span>Rs</span><input type="number" min="0" id="competitorPrice" value="55000"></div><div class="comparison"><div><small>Your price</small><b id="compareOwn">Rs 52,000</b></div><div><small>Competitor</small><b id="compareCompetitor">Rs 55,000</b></div></div><div id="pricePosition" class="price-position">Rs 3,000 below the assumed competitor price</div></article></div>
+        <div class="result-grid"><article class="result-card"><small>Profit per unit</small><strong id="profitValue">Rs 11,000</strong><span>selling price − variable cost</span></article><article class="result-card"><small>Profit margin</small><strong id="marginValue">21.15%</strong><span>profit ÷ selling price</span></article><article class="result-card"><small>Competitor difference</small><strong id="differenceValue">−Rs 3,000</strong><span>your price compared to competitor</span></article></div>
+        <div id="pricingWarning" class="warning hidden">Your selling price is below the estimated variable cost. Review your price or costs.</div>
+      </section>
+
+      <section class="page" id="page-factors">
+        <div class="page-intro"><div><div class="eyebrow">UNDERSTAND THE MARKET</div><h1>Pricing factors</h1><p class="muted">Check the internal and external factors considered in your pricing decision.</p></div><span class="progress-pill"><b id="factorPercent">0%</b><span>reviewed</span></span></div>
+        <div class="factor-grid"><article class="panel"><div class="panel-heading"><div><span class="factor-label internal">INTERNAL</span><h2>Inside the business</h2></div><span class="factor-count" id="internalCount">0/6</span></div><p class="muted">Factors the business can influence directly.</p><div id="internalFactors" class="check-list"></div></article><article class="panel"><div class="panel-heading"><div><span class="factor-label external">EXTERNAL</span><h2>Outside the business</h2></div><span class="factor-count" id="externalCount">0/6</span></div><p class="muted">Market conditions and external influences.</p><div id="externalFactors" class="check-list"></div></article></div>
+      </section>
+
+      <section class="page" id="page-breakeven">
+        <div class="page-intro"><div><div class="eyebrow">FINANCIAL FEASIBILITY</div><h1>Break-even analysis</h1><p class="muted">Find the number of units required to cover fixed and variable costs.</p></div><span class="assumption-tag">LIVE CALCULATION</span></div>
+        <div class="breakeven-layout"><article class="panel"><div class="panel-heading"><div><div class="eyebrow">YOUR ASSUMPTIONS</div><h2>Adjust the numbers</h2></div></div><div class="be-inputs"><label>Fixed costs (PKR)<div class="money-input"><span>Rs</span><input id="fixedCost" type="number" min="0" value="1500000"></div></label><label>Variable cost per unit<div class="money-input"><span>Rs</span><input id="beVariable" type="number" min="0" value="41000"></div></label><label>Selling price per unit<div class="money-input"><span>Rs</span><input id="bePrice" type="number" min="0" value="52000"></div></label></div><div class="be-result"><small>BREAK-EVEN TARGET</small><strong id="beUnits">137 <span>units</span></strong><p id="beExact">Exact calculation: 136.36 units</p></div></article><article class="panel chart-panel"><div class="panel-heading"><div><div class="eyebrow">REVENUE VS TOTAL COST</div><h2>Break-even chart</h2></div><span class="chart-key"><i></i> Revenue <i class="cost-key"></i> Total cost</span></div><canvas id="beChart" height="260" aria-label="Break-even chart"></canvas><div class="chart-caption">The lines intersect at the break-even quantity. Values update when assumptions change.</div></article></div>
+        <div class="panel scenario-panel"><div class="panel-heading"><div><div class="eyebrow">SALES SCENARIOS</div><h2>Estimated net profit / loss</h2></div></div><div class="scenario-grid" id="scenarioGrid"></div></div>
+      </section>
+
+      <section class="page" id="page-distribution">
+        <div class="page-intro"><div><div class="eyebrow">REACH YOUR CUSTOMERS</div><h1>Distribution strategy</h1><p class="muted">Choose how Solar Wall will reach residential and commercial customers.</p></div><span class="selected-label">ONE STRATEGY SELECTED</span></div>
+        <div class="distribution-cards" id="distributionCards"></div><div class="panel strategy-detail" id="strategyDetail"></div>
+      </section>
+
+      <section class="page" id="page-summary">
+        <div class="page-intro"><div><div class="eyebrow">PROJECT AT A GLANCE</div><h1>Product summary</h1><p class="muted">A concise, print-friendly overview of your product plan.</p></div><div class="summary-actions"><button class="btn btn-outline" id="importBtn">↑ Import JSON</button><input type="file" id="importFile" accept=".json,application/json" hidden><button class="btn btn-dark" id="printBtn">Print summary ↗</button></div></div>
+        <div class="print-sheet" id="printSheet"><div class="print-brand"><div><span class="brand-mark">S</span><b>SolarPlan</b></div><span>PRODUCT PLANNING REPORT</span></div><div class="print-hero"><div><div class="eyebrow">INNOVATION & ENTREPRENEURSHIP</div><h2>Smart Modular<br><em>Solar Wall</em></h2><p>Turn Your Walls Into Power Sources.</p></div><div class="print-sun">☀</div></div><div class="summary-block"><h3>Product concept</h3><p>Modular solar panels installed on suitable exterior building walls to generate additional electricity from otherwise unused facade space. Smart monitoring tracks module performance, with optional battery backup.</p></div><div class="summary-columns"><div class="summary-block"><h3>Problem & solution</h3><p>Some buildings have limited or shared rooftop space. Solar Wall uses suitable wall areas as an additional generation surface. It is not a guaranteed replacement for rooftop solar.</p></div><div class="summary-block"><h3>Target customers</h3><p>Residential homes · Offices · Universities · Commercial buildings · Educational institutions</p></div></div><div class="summary-block"><h3>Product packages</h3><div class="package-row"><b>01 Standard</b><span>Modular panels, mounting and installation.</span></div><div class="package-row"><b>02 Smart</b><span>Standard features plus monitoring and alerts.</span></div><div class="package-row"><b>03 Plus</b><span>Smart features plus optional battery and decorative lighting.</span></div></div><div class="summary-metrics"><div><small>Best-scoring idea</small><b id="summaryWinner">Smart Monitoring Solar Wall</b><strong id="summaryScore">7.60 / 10</strong></div><div><small>Selling price</small><b id="summaryPrice">Rs 52,000</b><strong id="summaryProfit">Rs 11,000 profit / unit</strong></div><div><small>Break-even target</small><b id="summaryBE">137 units</b><strong id="summaryMargin">21.15% margin</strong></div></div><div class="summary-footer"><span><b>Distribution:</b> <span id="summaryDistribution">Dual distribution</span></span><span><b>Stage progress:</b> <span id="summaryProgress">29%</span></span></div><p class="disclaimer">Financial figures are illustrative academic assumptions, not verified market quotations. Actual module wattage, mounting safety, inverter compatibility, energy output and installation feasibility require engineering validation.</p></div>
+      </section>
+      <footer class="footer">SOLARPLAN · PRODUCT PLANNING STUDIO <span>Built for Innovation & Entrepreneurship</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="ideaModal"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Add an idea</h2><button class="close-btn" id="closeModal">×</button></div><form id="ideaForm"><input type="hidden" id="ideaId"><label>Idea name<input id="ideaName" maxlength="70" required placeholder="e.g. Solar Shade Wall"></label><label>Description<textarea id="ideaDescription" rows="3" maxlength="220" required placeholder="Describe the product variation..."></textarea></label><label>Status<select id="ideaStatus"><option>Pending</option><option>Under Review</option><option>Selected</option></select></label><div class="modal-actions"><button type="button" class="btn btn-outline" id="cancelModal">Cancel</button><button type="submit" class="btn btn-dark">Save idea</button></div></form></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
