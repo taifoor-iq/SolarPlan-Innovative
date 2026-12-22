@@ -1,67 +1,82 @@
 # SolarPlan – Smart Modular Solar Wall Product Planning Tool
 
-SolarPlan is a responsive product-planning dashboard created for an Innovation & Entrepreneurship assignment. It demonstrates how a proposed product can be evaluated, priced and planned from idea generation to commercialization.
+SolarPlan is a responsive web-based product planning and pricing tool developed for an Innovation & Entrepreneurship assignment.
 
-## Product concept
+It helps entrepreneurs organize product ideas, evaluate alternatives, track product development, plan pricing, analyze profitability and select distribution strategies.
 
-Smart Modular Solar Wall is a proposed modular solar-energy system for suitable exterior building walls. Its purpose is to use otherwise unused facade space for additional electricity generation. A smart monitoring option can track module performance. It is not presented as a guaranteed replacement for rooftop solar.
+The application uses **Smart Modular Solar Wall** as its example product.
+
+## Product Concept
+
+Smart Modular Solar Wall is a proposed modular solar-energy system designed for suitable exterior building walls.
+
+Its purpose is to use available building facade space to generate additional electricity. Optional smart monitoring can help track the performance of individual modules.
+
+It is designed as a complementary solar solution, not a guaranteed replacement for rooftop solar.
 
 ## Features
 
-- Dashboard with live project KPIs
-- Idea board: add, edit, delete and update idea status
-- Weighted scorecard with editable 1–10 scores and automatic ranking
-- Seven-stage product development tracker
-- Editable pricing calculator and competitor comparison
-- Internal and external pricing-factor checklists
-- Interactive break-even chart and sales scenarios
-- Direct, indirect and dual distribution selector
-- One-page A4 print summary
-- Automatic browser localStorage saving
-- JSON export and validated JSON import
-- Responsive layout for laptop, tablet and mobile
+- **Dashboard:** Overview of project progress and key information.
+- **Idea Board:** Add, edit, delete and manage product ideas.
+- **Weighted Scorecard:** Evaluate and rank ideas using weighted criteria.
+- **Stage Tracker:** Track seven stages of product development.
+- **Pricing Calculator:** Calculate product costs, selling price, profit and margin.
+- **Pricing Factors:** Review internal and external pricing considerations.
+- **Break-even Analysis:** Analyze break-even quantity and sales scenarios through an interactive chart.
+- **Distribution:** Select direct, indirect or dual distribution strategies.
+- **Print Summary:** Generate a one-page A4 project summary.
+- **Data Management:** Save project data in browser localStorage and export or import JSON files.
+- **Responsive Design:** Supports laptop, tablet and mobile screens.
 
-## Technology
+## Technologies Used
 
 - HTML5
 - CSS3
 - Vanilla JavaScript
-- Chart.js (loaded from CDN)
+- Chart.js
 - Browser localStorage
-- JSON and browser print
+- JSON
+- Browser Print API
 
-No backend, database or login is required.
+No backend, database or login system is required.
 
-## Run locally
+## Project Structure
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser.
-3. For best results, use a local development server such as VS Code Live Server.
+```text
+SolarPlan/
+│
+├── index.html
+├── styles.css
+├── store.js
+├── app.js
+├── dashboard.js
+├── ideas.js
+├── scorecard.js
+├── stages.js
+├── pricing.js
+├── factors.js
+├── breakeven.js
+├── distribution.js
+├── summary.js
+└── README.md
+```
 
-Internet is required for Google Fonts and the Chart.js CDN. The rest of the app uses local files.
+## Sample Financial Assumptions
 
-## Sample financial assumptions
+The project includes illustrative financial figures for academic demonstration:
 
-The initial figures are academic demonstration assumptions, not verified market quotations:
+| Item | Amount |
+|---|---:|
+| Variable Cost | Rs 41,000 |
+| Proposed Selling Price | Rs 52,000 |
+| Assumed Competitor Price | Rs 55,000 |
+| Fixed Costs | Rs 1,500,000 |
 
-- Variable cost per starter package: Rs 41,000
-- Proposed selling price: Rs 52,000
-- Assumed competitor price: Rs 55,000
-- Fixed costs: Rs 1,500,000
+These figures are editable assumptions and are not verified market quotations.
 
-All pricing and break-even inputs are editable.
 
-## Technical note
+## Project Purpose
 
-Actual module wattage, facade suitability, mounting safety, inverter compatibility, energy output, battery integration and installation feasibility require engineering validation by qualified professionals.
+The main purpose of SolarPlan is to demonstrate how a product idea can be managed through different product-planning and pricing stages, from initial idea evaluation to commercialization planning.
 
-## Data
 
-Project data is stored in the browser's localStorage. Use **Export project JSON** to back up the project. The Summary page provides JSON import and print controls. Data is stored per browser and device; it does not automatically sync between devices.
-
-## Assignment deliverables
-
-- GitHub repository link
-- Live website link (e.g. GitHub Pages)
-- This README
-- 2-minute demo video
